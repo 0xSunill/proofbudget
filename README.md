@@ -2,12 +2,14 @@
 
 **Mathematical guarantees for resource accounting.**
 
-A formally verified resource reservation and accounting engine for AI agents, APIs, and financial infrastructure, built with Rust and Lean 4.
+A resource accounting project for AI agents, APIs, and financial infrastructure. Development starts with a Lean 4 model and targets a Rust SDK.
 
 ![Status](https://img.shields.io/badge/status-early_development-orange)
 ![Rust](https://img.shields.io/badge/Rust-systems-orange)
 ![Lean 4](https://img.shields.io/badge/Lean_4-formal_verification-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
+
+Start with the [hands-on Lean lesson](docs/phase-1.md) to build the project and work through the first budget theorem.
 
 ## Overview
 
@@ -45,6 +47,8 @@ ProofBudget aims to address these problems through reservation-based accounting,
 ```text
 available + reserved + spent = total
 ```
+
+
 
 Every successful accounting operation must preserve this invariant.
 
@@ -240,25 +244,28 @@ proofbudget/
 
 ## Roadmap
 
-### Phase 1 — Mathematical Foundation
+### Phase 1 — Lean Fundamentals
 
-- [ ] Initialize Lean 4 project
-- [ ] Define resource accounting state
-- [ ] Define valid accounting invariants
-- [ ] Implement executable state transitions
-- [ ] Prove budget conservation
+- [x] Initialize the Lean 4 library
+- [x] Define a budget snapshot and its conservation predicate
+- [ ] Review the learner's budget creation function and conservation proof
+- [ ] Practice inductive types, pattern matching, and induction on budget examples
 
-### Phase 2 — Verified Reservations
+### Phase 2 — Verified Accounting Core
 
 - [ ] Resource reservation
 - [ ] Resource settlement
-- [ ] Reservation cancellation
+- [ ] Release and cancellation
+- [ ] Conservation and bounds for accepted transitions
+
+### Phase 3 — Reservation Lifecycle
+
 - [ ] Unique reservation identifiers
 - [ ] Duplicate settlement protection
 - [ ] Deterministic event replay
 - [ ] Machine-checked lifecycle proofs
 
-### Phase 3 — Rust Integration
+### Phase 4 — Rust Integration
 
 - [ ] Evaluate Lean–Rust interoperability
 - [ ] Rust SDK
@@ -267,7 +274,7 @@ proofbudget/
 - [ ] Integration testing
 - [ ] Performance benchmarks
 
-### Phase 4 — Developer Infrastructure
+### Phase 5 — Developer Experience
 
 - [ ] Automated proof verification in CI
 - [ ] Documentation
@@ -275,7 +282,7 @@ proofbudget/
 - [ ] Trading infrastructure example
 - [ ] Publish initial Rust crate
 
-### Phase 5 — Advanced Resource Management
+### Phase 6 — Advanced Infrastructure
 
 - [ ] Hierarchical budgets
 - [ ] Multi-resource accounting
@@ -303,11 +310,17 @@ A proof about the accounting model does not automatically prove the correctness 
 
 ## Project Status
 
-ProofBudget is currently in early research and development.
+### Phase 1 development record
 
-The API, architecture, and verification targets described in this repository represent the intended design.
-
-The project is not currently suitable for production-critical financial or resource-management workloads.
+| Item | Current state |
+|---|---|
+| Implemented | Single-budget snapshots with four natural-number fields and the `Budget.Conserved` predicate. |
+| Machine-checked | `Budget.reserved_add_spent_le_total` derives `reserved + spent ≤ total` from conservation of a snapshot. Checked with Lean 4.36.0. `#print axioms` reports zero axioms. |
+| Examples checked | For the lesson's two 100-unit snapshots, Lean evaluated reserved plus spent to 60 and 120 respectively. The first satisfies conservation and the second violates it. |
+| Assumptions and trust | All fields count the same unit. The caller of the theorem supplies the conservation premise. Proof checking trusts the Lean kernel and the integrity of the installed toolchain and its imported environment. Executing code also relies on the compiler and runtime. |
+| Integration decision | Work directly in Lean during the model phase. A future Rust SDK could call the same functions through FFI, with separate checks for data conversion, ownership, and concurrency. An independent Rust implementation would need its own refinement argument to inherit the Lean guarantees. |
+| Open problems | Establish conservation from initialization through each transition. Define reservation identity and settlement. Establish atomicity at the concurrency boundary and enforce usage limits at the external service. |
+| Next review | Implement `Budget.create` and prove it establishes conservation for every initial allocation. See the [Phase 1 exercise](docs/phase-1.md#your-first-change). |
 
 ## Related Work
 

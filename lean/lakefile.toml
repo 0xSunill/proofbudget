@@ -1,0 +1,5 @@
+name = "proofbudget"
+defaultTargets = ["ProofBudget"]
+
+[[lean_lib]]
+name = "ProofBudget"
