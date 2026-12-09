@@ -1,5 +1,6 @@
 name = "proofbudget"
 defaultTargets = ["ProofBudget"]
+leanOptions = { warningAsError = true }
 
 [[lean_lib]]
 name = "ProofBudget"

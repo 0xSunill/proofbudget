@@ -28,7 +28,7 @@ lake build
 
 `structure Budget where` introduces a record and its named fields, much like a Rust struct. Each field has type `Nat`, the natural numbers starting at zero, with no fixed upper bound. Pick one resource and unit for the whole snapshot, such as tokens. The model cannot tell tokens from cents. [Budget source](../lean/ProofBudget/Budget.lean) · [Lean natural numbers](https://lean-lang.org/doc/reference/latest/Basic-Types/Natural-Numbers/)
 
-`def Budget.Conserved (b : Budget) : Prop := …` defines a function. Its input is a budget named `b`. Its result is a proposition, a statement for which Lean can ask for a proof. The expression after `:=` states that the three balances sum to the original allocation. Keeping `total` as a field gives us an independent quantity against which to check the sum.
+`def Budget.Conserved (b : Budget) : Prop := …` defines a function. Its input is a budget named `b`. Its result is a proposition, a statement for which Lean can ask for a proof. The expression after `:=` states that the three balances sum to the total recorded in this snapshot. Keeping `total` as a field gives us an independent quantity against which to check the sum.
 
 | Total | Available | Reserved | Spent | What the snapshot says |
 | ---: | ---: | ---: | ---: | --- |
@@ -69,6 +69,12 @@ LEAN
 ```
 
 Lean 4.36.0 reports that the theorem uses no axioms. The parameter `h` is still essential. To use the result for a particular snapshot, you must supply a proof that the snapshot satisfies the conservation equation.
+
+## Phase 1 development record
+
+The model now includes the snapshot, the conservation predicate, and the conditional bound. For the two examples above, Lean evaluates `reserved + spent` to 60 and 120 respectively. The first record satisfies the predicate and the second violates it. You can reproduce the library's proof checks with `lake build` and `lake lean Verify.lean`. [Verification scope and assumptions](verification.md)
+
+Creation is the next exercise for review. After that review, practice inductive types, pattern matching, and induction on budget examples before beginning the reservation phase.
 
 ## Your first change
 

@@ -1,0 +1,19 @@
+# Rust
+/target/
+**/target/
+
+# Lean
+.lake/
+*.olean
+*.ilean
+
+# Environment
+.env
+.env.local
+
+# Editors
+.vscode/
+.idea/
+
+# OS
+.DS_Store
